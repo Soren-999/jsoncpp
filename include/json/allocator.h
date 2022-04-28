@@ -17,6 +17,7 @@ public:
   // Type definitions
   using value_type = T;
   using pointer = T*;
+  using volatile_pointer = volatile T*;
   using const_pointer = const T*;
   using reference = T&;
   using const_reference = const T&;
@@ -38,7 +39,7 @@ public:
    * The pointer argument is tagged as "volatile" to prevent the
    * compiler optimizing out this critical step.
    */
-  void deallocate(volatile pointer p, size_type n) {
+  void deallocate(volatile_pointer p, size_type n) {
     std::memset(p, 0, n * sizeof(T));
     // free using "global operator delete"
     ::operator delete(p);
